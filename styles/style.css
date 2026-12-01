@@ -1,5 +1,302 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+    font-family: var(--font-family, monospace);
+    font-size: var(--font-size, 18px);
+    line-height: 1.3;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    background-image: var(--background-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.header {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr min-content 1fr;
+    align-items: center;
+    min-height: 668px;
+    height: 100vh;
+    padding: var(--page-padding);
+}
+
+.decorated-zone {
+    position: relative;
+}
+
+    .decorated-zone::before {
+        content: '';
+        position: absolute;
+        top: var(--page-padding);
+        right: var(--page-padding);
+        width: 25px;
+        height: 25px;
+        border-top: 1px solid var(--menu-color);
+        border-right: 1px solid var(--menu-color);
+        pointer-events: none;
+    }
+
+    .decorated-zone::after {
+        content: '';
+        position: absolute;
+        bottom: var(--page-padding);
+        left: var(--page-padding);
+        width: 25px;
+        height: 25px;
+        border-bottom: 1px solid var(--menu-color);
+        border-left: 1px solid var(--menu-color);
+        pointer-events: none;
+    }
+
+.header__rec {
+    position: absolute;
+    top: var(--page-padding);
+    right: calc(var(--page-padding) + 9px);
+    display: var(--rec-display);
+    align-items: center;
+    gap: 10px;
+    color: var(--accent-color);
+    line-height: 25px;
+}
+
+    .header__rec::after {
+        content: '';
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background-color: var(--accent-color);
+        box-shadow: 0 0 4px 2px var(--accent-color);
+    }
+
+.header__theme-menu {
+    justify-self: end;
+    color: var(--menu-color);
+}
+
+.header__theme-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.header__theme-menu-button {
+    display: block;
+    padding: 1px 13px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    line-height: 1;
+    text-transform: lowercase;
+    cursor: pointer;
+}
+
+.header__theme-menu-button_active {
+    border-color: currentColor;
+    pointer-events: none;
+}
+
+.header__theme-menu-button:hover {
+    border-color: var(--menu-hover-color);
+}
+
+.header__theme-menu-button:focus {
+    outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+    border-bottom-color: currentColor;
+}
+
+.header__title,
+.footer__title {
+    color: var(--title-color);
+    font-size: var(--title-size);
+    font-weight: 700;
+    line-height: 0.825;
+}
+
+.header__title {
+    text-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+.header__description {
+    align-self: center;
+    justify-self: end;
+    font-weight: 700;
+    width: 100%;
+}
+
+.title-decor {
+    color: var(--decor-text-color);
+    background-color: var(--accent-color);
+}
+
+.content {
+    display: grid;
+    gap: var(--section-gap);
+    padding: 40px var(--page-padding);
+}
+
+.section {
+    display: grid;
+    gap: 20px;
+}
+
+.section__title {
+    color: var(--section-title-color);
+    font-size: inherit;
+    font-weight: 700;
+    line-height: inherit;
+}
+
+.section__articles {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    min-width: 0;
+}
+
+.article {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.article__title {
+    font-size: inherit;
+    font-weight: 700;
+    line-height: inherit;
+}
+
+.article__subtitle {
+    font-size: inherit;
+    font-weight: 400;
+    line-height: inherit;
+}
+
+.article__link {
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+    .article__link:hover {
+        border-bottom: 1px solid currentColor;
+    }
+
+    .article__link:focus {
+        outline: none;
+    }
+
+    .article__link:focus-visible {
+        outline: 1px solid currentColor;
+    }
+
+.gallery {
+    gap: var(--gallery-gap);
+}
+
+.gallery__grid {
+    display: grid;
+    gap: var(--gallery-gap);
+}
+
+.gallery__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+.footer {
+    display: grid;
+    place-items: center;
+    min-height: 668px;
+    height: 100vh;
+    padding: var(--page-padding);
+}
+
+.footer__title {
+    text-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+@media (width >= 768px) {
+    .header,
+    .footer {
+        min-height: 768px;
+    }
+
+    .header__title {
+        margin-inline-start: calc(-1 * var(--page-padding));
+    }
+
+    .header__description {
+        width: 50%;
+    }
+
+    .content {
+        padding-block: 60px;
+    }
+
+    .section-columns {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .section-factors .section__title {
+        width: calc((100% - 40px) / 3);
+    }
+
+    .gallery__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .gallery__image {
+        height: 100%;
+    }
+
+    .gallery__image_sunset {
+        grid-column: 1 / 3;
+        grid-row: 1;
+    }
+
+    .gallery__image_ice-cream {
+        grid-column: 3;
+        grid-row: 1 / 3;
+    }
+
+    .gallery__image_tape {
+        grid-column: 1;
+        grid-row: 2 / 4;
+    }
+
+    .gallery__image_books {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .gallery__image_street {
+        grid-column: 2 / 4;
+        grid-row: 3;
+    }
+}
+
+@media (width >= 1024px) {
+    .header__theme-menu {
+        align-self: start;
+        justify-self: center;
+    }
+
+    .header__theme-menu-list {
+        flex-direction: row;
+    }
+
+    .section-columns {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .factors-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
